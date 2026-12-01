@@ -2,10 +2,7 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -24,6 +21,7 @@ public class TodoFrame extends JFrame {
     private static final DateTimeFormatter DISPLAY_DATE = DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm");
     private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
 
+    private String id;
     private final TaskManager manager;
     private final JLabel scoreLabel = new JLabel();
     private final JTextField searchField = new JTextField();
@@ -35,6 +33,7 @@ public class TodoFrame extends JFrame {
     // 창 설정
     public TodoFrame(String id, TaskManager manager) {
         super("할 일 관리");
+        this.id = id;
         this.manager = manager;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(700, 440));
@@ -90,6 +89,14 @@ public class TodoFrame extends JFrame {
         scoreLabel.setForeground(Color.WHITE);
         scoreLabel.setFont(scoreLabel.getFont().deriveFont(Font.BOLD, 16f));
         actions.add(scoreLabel);
+        JButton gardenBtn = new JButton("정원 가기");
+        gardenBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new GradenFrame(id, manager.getTaskScore().getScore());
+            }
+        });
+        actions.add(gardenBtn);
         JButton logoutButton = new JButton("로그아웃");
         logoutButton.addActionListener(event -> returnToLogin());
         actions.add(logoutButton);
