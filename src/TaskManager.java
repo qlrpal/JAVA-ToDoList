@@ -144,8 +144,8 @@ public class TaskManager {
                 String input = scanner.nextLine();
                 process = input.isBlank() ? 0 : Integer.parseInt(input);
 
-                if (process < 0 || process > 100 || process % 25 != 0) {
-                    System.out.println("0, 25, 50, 75, 100 중 입력해주세요.");
+                if (process < 0 || process >= 100 || process % 25 != 0) {
+                    System.out.println("0, 25, 50, 75중 입력해주세요.");
                     continue;}
                 break;} catch (NumberFormatException e) {System.out.println("진행도는 정수로 입력해주세요.");}
         }
