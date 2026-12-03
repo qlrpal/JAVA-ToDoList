@@ -448,7 +448,7 @@ public class TodoFrame extends JFrame {
         JTextField subject = new JTextField(22);
         JTextField deadline = new JTextField(22);
         JTextField memo = new JTextField(22);
-        JComboBox<Integer> progress = new JComboBox<>(new Integer[]{0, 25, 50, 75,100});
+        JComboBox<Integer> progress = new JComboBox<>(new Integer[]{0, 25, 50, 75, 100});
 
         // null이 아니면 기존 과제 수정(입력 값을 기존 값에 덮어씌움)
         if (task != null) {
