@@ -213,7 +213,8 @@ public class TodoFrame extends JFrame {
             }
         }
 
-        visibleTasks.sort(Comparator.comparing(Task::getDeadLine));
+        visibleTasks.sort(Comparator.comparing((Task task) -> "만료".equals(statusOf(task, now))).thenComparing(Task::getDeadLine));
+
         for (Task task : visibleTasks) {
             cardsPanel.add(createCard(task, now));
         }
