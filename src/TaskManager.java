@@ -100,7 +100,9 @@ public class TaskManager {
         boolean completed = task.getProcess() != 100 && progress == 100;
         task.setProcess(progress);
 
-        if (completed) {taskScore.addScore(3);}
+        if (completed&&(!task.getEnded())) {taskScore.addScore(3);}
+        task.setEnded();
+
         return completed;
     }
 

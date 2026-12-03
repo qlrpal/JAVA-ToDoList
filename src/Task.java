@@ -7,6 +7,7 @@ public class Task {
     private int process; //진행도
     private String memo; //메모private boolean penaltyApplied = false;
     private boolean penalty = false; //기간이 지난 과제의 점수 차감 여부
+    private boolean isEnded = false;
 
     public Task(String taskName, LocalDateTime deadLine, String subName, int process, String memo, boolean penalty) {
         this.taskName = taskName;
@@ -29,7 +30,13 @@ public class Task {
         this(taskName, deadLine, subName, process, "메모 없음", false);
     }
 
+    public void setEnded() {
+        isEnded = true;
+    }
 
+    public boolean getEnded() {
+        return isEnded;
+    }
 
     public String getTaskName() {
         return taskName;

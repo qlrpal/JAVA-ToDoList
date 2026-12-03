@@ -248,7 +248,8 @@ public class TodoFrame extends JFrame {
             badge.setForeground(new Color(85, 85, 85));}
         else if ("완료".equals(status)) {
             badge.setBackground(new Color(224, 243, 238));
-            badge.setForeground(TEAL);}
+            badge.setForeground(TEAL);
+        }
         else {
             badge.setBackground(new Color(255, 243, 196));
             badge.setForeground(new Color(110, 80, 0));};
